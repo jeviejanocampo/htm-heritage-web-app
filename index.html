@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dumaguete Heritage Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --sand:    #f5efe4;
+  --cream:   #fdfaf4;
+  --bark:    #2b1d0e;
+  --sienna:  #8b4513;
+  --rust:    #c0502a;
+  --gold:    #c9932a;
+  --teal:    #1a6b72;
+  --sea:     #2a8fa0;
+  --sky:     #d4eef2;
+  --mist:    #eef7f8;
+  --warm-gray: #7a6a58;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --display: 'Playfair Display', Georgia, serif;
+  --sans: 'Jost', sans-serif;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--bark);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────────────── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--rust);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.25s var(--spring), height 0.25s var(--spring), background 0.2s;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--rust);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s var(--ease), width 0.3s var(--spring), height 0.3s var(--spring), opacity 0.2s;
+  opacity: 0.5;
+}
+body:hover .cursor { opacity: 1; }
+a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+/* ─── SCROLL PROGRESS ───────────────────────────────────── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--rust));
+  z-index: 1000; width: 0%; transition: width 0.1s linear;
+}
+
+/* ─── NAVIGATION ────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 70px;
+  background: transparent;
+  transition: background 0.4s, box-shadow 0.4s, padding 0.3s;
+}
+nav.scrolled {
+  background: rgba(253,250,244,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(43,29,14,0.08);
+  height: 58px;
+  padding: 0 3rem;
+}
+.nav-logo {
+  display: flex; flex-direction: column;
+  font-family: var(--serif);
+}
+.nav-logo .logo-main {
+  font-size: 1.3rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--bark); line-height: 1;
+}
+.nav-logo .logo-sub {
+  font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--warm-gray); font-family: var(--sans); margin-top: 2px;
+}
+nav.scrolled .nav-logo .logo-main { color: var(--bark); }
+
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+  font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-family: var(--sans); font-weight: 500;
+}
+.nav-links a {
+  color: var(--bark); text-decoration: none;
+  position: relative; padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--rust);
+  transition: width 0.3s var(--ease);
+}
+.nav-links a:hover { color: var(--rust); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cream); background: var(--rust);
+  border: none; border-radius: 2px; cursor: pointer;
+  padding: 0.55rem 1.4rem;
+  transition: background 0.2s, transform 0.2s var(--spring);
+}
+.nav-cta:hover { background: var(--sienna); transform: translateY(-1px); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 4px;
+  background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 22px; height: 1.5px; background: var(--bark);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ─── HERO ───────────────────────────────────────────────── */
+.hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; align-items: center; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1a3a2a 0%, #0d2218 40%, #1a4a3a 100%);
+  overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.45;
+  transition: transform 8s ease;
+  transform: scale(1.08);
+}
+.hero:hover .hero-img { transform: scale(1.0); }
+
+/* film grain overlay */
+.hero-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  opacity: 0.4; pointer-events: none; z-index: 2;
+}
+.hero-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(13,34,24,0.85) 0%, rgba(13,34,24,0.35) 55%, transparent 100%);
+  z-index: 3;
+}
+.hero-gradient-bottom {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 35%;
+  background: linear-gradient(to top, var(--cream), transparent);
+  z-index: 4;
+}
+
+.hero-content {
+  position: relative; z-index: 5;
+  padding: 0 3rem; max-width: 700px;
+  margin-top: 4rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--sans); font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+  opacity: 0; transform: translateY(12px);
+  animation: rise 0.8s 0.3s var(--ease) forwards;
+}
+.hero-eyebrow::before {
+  content: ''; width: 32px; height: 1px; background: var(--gold);
+}
+
+.hero-title {
+  font-family: var(--serif); font-size: clamp(3.2rem, 7vw, 5.8rem);
+  font-weight: 300; line-height: 1.05; color: var(--cream);
+  letter-spacing: -0.01em;
+  opacity: 0; transform: translateY(20px);
+  animation: rise 0.9s 0.5s var(--ease) forwards;
+}
+.hero-title em {
+  font-style: italic; color: var(--gold); font-weight: 400;
+}
+
+.hero-desc {
+  font-size: 1rem; line-height: 1.7; color: rgba(253,250,244,0.72);
+  max-width: 480px; margin-top: 1.4rem;
+  font-weight: 300;
+  opacity: 0; transform: translateY(16px);
+  animation: rise 0.9s 0.7s var(--ease) forwards;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 1.5rem; margin-top: 2.2rem;
+  opacity: 0; transform: translateY(14px);
+  animation: rise 0.9s 0.9s var(--ease) forwards;
+}
+.btn-primary {
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--bark); background: var(--gold);
+  border: none; border-radius: 2px; cursor: pointer;
+  padding: 0.9rem 2.2rem;
+  transition: all 0.25s var(--spring);
+  text-decoration: none;
+}
+.btn-primary:hover { background: #e0a832; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,147,42,0.4); }
+
+.btn-ghost {
+  font-family: var(--sans); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--cream); background: transparent;
+  border: 1px solid rgba(253,250,244,0.35); border-radius: 2px; cursor: pointer;
+  padding: 0.9rem 2.2rem;
+  transition: all 0.25s;
+  text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+}
+.btn-ghost:hover { border-color: var(--cream); background: rgba(253,250,244,0.08); }
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: rise 1s 1.2s var(--ease) forwards;
+}
+.hero-scroll span {
+  font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(253,250,244,0.5);
+}
+.scroll-line {
+  width: 1px; height: 42px; background: rgba(253,250,244,0.25);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute;
+  top: -100%; left: 0; width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scrollDown 1.8s 1.5s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0% { top: -100%; } 100% { top: 100%; }
+}
+
+/* hero stats bar */
+.hero-stats {
+  position: absolute; bottom: 0; right: 0;
+  background: rgba(43,29,14,0.85); backdrop-filter: blur(12px);
+  display: flex; z-index: 5;
+  opacity: 0; animation: rise 1s 1s var(--ease) forwards;
+}
+.hero-stat {
+  padding: 1.2rem 2rem; border-left: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+.hero-stat:first-child { border-left: none; }
+.hero-stat-value {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 600;
+  color: var(--gold); line-height: 1;
+}
+.hero-stat-label {
+  font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(253,250,244,0.5);
+  margin-top: 0.3rem;
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION COMMONS ───────────────────────────────────── */
+.section { padding: 6rem 3rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  font-family: var(--sans); font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--rust); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.section-eyebrow::before {
+  content: ''; width: 28px; height: 1px; background: var(--rust);
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400; line-height: 1.15; color: var(--bark);
+  letter-spacing: -0.01em;
+}
+.section-title em { font-style: italic; color: var(--sienna); }
+.section-subtitle {
+  font-size: 0.95rem; color: var(--warm-gray); line-height: 1.7;
+  max-width: 560px; margin-top: 1rem; font-weight: 300;
+}
+
+/* ─── INTRO STRIP ───────────────────────────────────────── */
+.intro-strip {
+  background: var(--bark); color: var(--cream);
+  padding: 3.5rem 3rem;
+  overflow: hidden;
+}
+.intro-strip-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0; border: 1px solid rgba(255,255,255,0.08);
+}
+.intro-pillar {
+  padding: 2rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.3s;
+}
+.intro-pillar:last-child { border-right: none; }
+.intro-pillar:hover { background: rgba(255,255,255,0.04); }
+.intro-pillar-num {
+  font-family: var(--serif); font-size: 2.5rem; color: var(--gold);
+  font-weight: 300; line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.intro-pillar-title {
+  font-family: var(--serif); font-size: 1.2rem; font-weight: 400;
+  color: var(--cream); margin-bottom: 0.6rem;
+}
+.intro-pillar-desc {
+  font-size: 0.82rem; color: rgba(253,250,244,0.55);
+  line-height: 1.65; font-weight: 300;
+}
+
+/* ─── HERITAGE SITES GRID ───────────────────────────────── */
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 1px;
+  background: var(--bark);
+  margin-top: 3rem;
+}
+.site-card {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  background: var(--sand);
+}
+.site-card.wide { grid-column: span 2; aspect-ratio: 16/9; }
+.site-card.tall { grid-row: span 2; aspect-ratio: unset; }
+
+.site-img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s var(--ease), filter 0.5s;
+  filter: saturate(0.85);
+  display: block;
+}
+/* placeholder color when no image */
+.site-card .img-placeholder {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 0.9rem;
+  color: rgba(43,29,14,0.3); gap: 0.5rem;
+  background: var(--sand);
+  pointer-events: none;
+}
+.site-card .img-placeholder svg { opacity: 0.3; }
+.site-card img[src="#"] { display: none; }
+.site-card img[src="#"] + .img-placeholder { display: flex; }
+.site-card img:not([src="#"]) + .img-placeholder { display: none; }
+
+.site-card:hover .site-img { transform: scale(1.06); filter: saturate(1.1); }
+.site-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(43,29,14,0.88) 0%, rgba(43,29,14,0.1) 55%, transparent 100%);
+  transition: opacity 0.4s;
+}
+.site-card:hover .site-overlay { opacity: 0.95; }
+.site-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.6rem 1.6rem 1.4rem;
+  transform: translateY(0);
+  transition: transform 0.4s var(--ease);
+}
+.site-tag {
+  font-family: var(--sans); font-size: 0.58rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.4rem;
+}
+.site-name {
+  font-family: var(--serif); font-size: 1.35rem; font-weight: 500;
+  color: var(--cream); line-height: 1.2;
+}
+.site-card.wide .site-name { font-size: 1.7rem; }
+.site-detail {
+  font-size: 0.8rem; color: rgba(253,250,244,0.65);
+  margin-top: 0.5rem; line-height: 1.5; font-weight: 300;
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s var(--ease), margin 0.3s;
+}
+.site-card:hover .site-detail { max-height: 80px; }
+.site-arrow {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--sans); font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold); margin-top: 0.7rem;
+  opacity: 0; transform: translateX(-6px);
+  transition: opacity 0.3s 0.1s, transform 0.3s 0.1s;
+}
+.site-card:hover .site-arrow { opacity: 1; transform: translateX(0); }
+
+/* ─── ABOUT SPLIT ───────────────────────────────────────── */
+.about-section { background: var(--sand); }
+.about-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.about-images {
+  position: relative; height: 520px;
+}
+.about-img-main {
+  position: absolute; top: 0; left: 0;
+  width: 78%; height: 85%;
+  object-fit: cover;
+  box-shadow: 24px 24px 0 var(--bark);
+}
+.about-img-accent {
+  position: absolute; bottom: 0; right: 0;
+  width: 52%; height: 55%;
+  object-fit: cover;
+  border: 6px solid var(--cream);
+  box-shadow: 0 12px 40px rgba(43,29,14,0.2);
+}
+/* placeholders for about images */
+.about-img-placeholder {
+  position: absolute;
+  background: linear-gradient(135deg, var(--sky), var(--mist));
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem; font-family: var(--serif);
+  font-size: 0.85rem; color: var(--warm-gray);
+}
+.about-img-placeholder svg { opacity: 0.4; }
+.about-img-main-ph {
+  top: 0; left: 0; width: 78%; height: 85%;
+  box-shadow: 24px 24px 0 var(--bark);
+}
+.about-img-accent-ph {
+  bottom: 0; right: 0; width: 52%; height: 55%;
+  border: 6px solid var(--cream);
+  box-shadow: 0 12px 40px rgba(43,29,14,0.2);
+}
+
+.about-badge {
+  position: absolute; top: 50%; left: 68%;
+  transform: translate(-50%, -50%);
+  width: 90px; height: 90px;
+  background: var(--rust); border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 2; animation: spin 20s linear infinite;
+  box-shadow: 0 8px 24px rgba(192,80,42,0.35);
+}
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.about-badge-text {
+  font-family: var(--sans); font-size: 0.55rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cream); text-align: center; line-height: 1.4;
+}
+
+.about-text .section-title { margin-top: 0.5rem; }
+.about-body {
+  font-size: 0.95rem; color: var(--warm-gray); line-height: 1.8;
+  margin-top: 1.4rem; font-weight: 300;
+}
+.about-facts {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-top: 2rem;
+}
+.about-fact {
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+}
+.about-fact-value {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 600;
+  color: var(--bark); line-height: 1;
+}
+.about-fact-label {
+  font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--warm-gray); margin-top: 0.3rem;
+}
+
+/* ─── CULTURE SECTION ───────────────────────────────────── */
+.culture-section { background: var(--cream); }
+.culture-tabs {
+  display: flex; gap: 0; margin: 2.5rem 0 0;
+  border-bottom: 1px solid rgba(43,29,14,0.12);
+}
+.culture-tab {
+  font-family: var(--sans); font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--warm-gray); background: none; border: none; cursor: pointer;
+  padding: 0.8rem 1.8rem; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: color 0.2s, border-color 0.2s;
+}
+.culture-tab.active { color: var(--rust); border-bottom-color: var(--rust); }
+.culture-tab:hover { color: var(--rust); }
+.culture-panels { margin-top: 2.5rem; }
+.culture-panel { display: none; }
+.culture-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; animation: panelIn 0.4s var(--ease); }
+@keyframes panelIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+.culture-panel-img {
+  position: relative; aspect-ratio: 4/3; overflow: hidden;
+}
+.culture-panel-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.culture-panel-img:hover img { transform: scale(1.04); }
+.culture-panel-img-ph {
+  width: 100%; aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--sky), var(--mist));
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem; font-family: var(--serif);
+  font-size: 0.85rem; color: var(--warm-gray);
+}
+.culture-panel-img-ph svg { opacity: 0.4; }
+.panel-tag {
+  display: inline-block;
+  font-family: var(--sans); font-size: 0.6rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cream); background: var(--teal);
+  padding: 0.3rem 0.75rem; border-radius: 1px;
+  margin-bottom: 1rem;
+}
+.panel-title {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+  color: var(--bark); line-height: 1.2; margin-bottom: 1rem;
+}
+.panel-body {
+  font-size: 0.9rem; color: var(--warm-gray); line-height: 1.75; font-weight: 300;
+}
+.panel-highlights { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.panel-highlight {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+}
+.ph-dot {
+  width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+  flex-shrink: 0; margin-top: 0.35rem;
+}
+.ph-text { font-size: 0.85rem; color: var(--warm-gray); line-height: 1.6; font-weight: 300; }
+
+/* ─── GALLERY ───────────────────────────────────────────── */
+.gallery-section { background: var(--bark); padding: 6rem 0; }
+.gallery-section .section-inner { padding: 0 3rem; }
+.gallery-section .section-title,
+.gallery-section .section-eyebrow { color: var(--cream); }
+.gallery-section .section-eyebrow { color: var(--gold); }
+.gallery-section .section-eyebrow::before { background: var(--gold); }
+.gallery-section .section-subtitle { color: rgba(253,250,244,0.55); }
+
+.gallery-strip {
+  display: flex; gap: 1px;
+  margin-top: 2.5rem;
+  overflow: hidden;
+}
+.gallery-item {
+  flex: 1; min-width: 0;
+  position: relative; overflow: hidden;
+  height: 400px;
+  cursor: pointer;
+  transition: flex 0.5s var(--ease);
+}
+.gallery-item:hover { flex: 2.5; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s var(--ease), filter 0.4s;
+  filter: saturate(0.6) brightness(0.8);
+}
+.gallery-item:hover img { transform: scale(1.04); filter: saturate(1) brightness(0.9); }
+.gallery-item-ph {
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.05);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.6rem; font-family: var(--serif);
+  font-size: 0.85rem; color: rgba(253,250,244,0.3);
+}
+.gallery-item-ph svg { opacity: 0.3; }
+.gallery-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.4rem 1.2rem;
+  background: linear-gradient(to top, rgba(43,29,14,0.9), transparent);
+  transform: translateY(4px);
+  opacity: 0; transition: opacity 0.35s, transform 0.35s;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+.gallery-caption-title {
+  font-family: var(--serif); font-size: 1.1rem; color: var(--cream); font-weight: 400;
+}
+.gallery-caption-sub {
+  font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold); margin-top: 0.25rem;
+}
+
+/* ─── FOOD & TRAVEL ─────────────────────────────────────── */
+.food-section { background: var(--sand); }
+.food-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem; margin-top: 2.5rem;
+}
+.food-card {
+  background: var(--cream); border-radius: 3px;
+  overflow: hidden;
+  transition: transform 0.3s var(--spring), box-shadow 0.3s;
+  cursor: pointer;
+}
+.food-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(43,29,14,0.12); }
+.food-img {
+  aspect-ratio: 1; overflow: hidden; background: var(--sky);
+  position: relative;
+}
+.food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.food-card:hover .food-img img { transform: scale(1.06); }
+.food-img-ph {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem; font-family: var(--serif); font-size: 0.8rem;
+  color: var(--warm-gray);
+}
+.food-img-ph svg { opacity: 0.35; }
+.food-info { padding: 1.1rem 1.2rem 1.3rem; }
+.food-cat {
+  font-family: var(--sans); font-size: 0.58rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal);
+}
+.food-name {
+  font-family: var(--serif); font-size: 1.15rem; font-weight: 500;
+  color: var(--bark); margin-top: 0.25rem; line-height: 1.25;
+}
+.food-desc { font-size: 0.78rem; color: var(--warm-gray); margin-top: 0.4rem; line-height: 1.55; font-weight: 300; }
+
+/* ─── MAP / DIRECTIONS ──────────────────────────────────── */
+.map-section { background: var(--cream); }
+.map-split {
+  display: grid; grid-template-columns: 1fr 1.3fr;
+  gap: 4rem; align-items: start;
+}
+.map-card {
+  background: var(--bark); border-radius: 2px;
+  aspect-ratio: 4/3; position: relative; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(43,29,14,0.25);
+}
+.map-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+.map-card-ph {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.7rem; font-family: var(--serif); font-size: 1rem;
+  color: rgba(253,250,244,0.5);
+  background: linear-gradient(135deg, #1a3a2a, #0d2218);
+}
+.map-card-ph svg { opacity: 0.3; }
+.map-pin {
+  position: absolute; top: 40%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pinBounce 2s ease-in-out infinite;
+  z-index: 2;
+}
+@keyframes pinBounce {
+  0%,100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, -58%); }
+}
+.map-pin-dot { width: 18px; height: 18px; background: var(--rust); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 12px rgba(192,80,42,0.5); }
+.map-pin-ring { position: absolute; inset: -6px; border: 2px solid rgba(192,80,42,0.4); border-radius: 50%; animation: ring 1.8s ease-out infinite; }
+@keyframes ring { 0%{transform:scale(1);opacity:1} 100%{transform:scale(2.5);opacity:0} }
+
+.map-directions { padding-top: 1rem; }
+.direction-list { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 1.2rem; }
+.direction-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.2rem; background: var(--sand); border-radius: 2px;
+  border-left: 3px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.direction-item:hover { border-left-color: var(--rust); box-shadow: 0 4px 16px rgba(43,29,14,0.08); }
+.direction-icon {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1rem;
+}
+.direction-via { font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: var(--bark); }
+.direction-detail { font-size: 0.8rem; color: var(--warm-gray); margin-top: 0.2rem; line-height: 1.5; font-weight: 300; }
+.direction-time {
+  margin-left: auto; font-family: var(--sans); font-size: 0.7rem;
+  font-weight: 600; color: var(--rust); white-space: nowrap; flex-shrink: 0;
+}
+
+/* ─── TESTIMONIALS ──────────────────────────────────────── */
+.testimonials-section { background: var(--sand); overflow: hidden; }
+.testimonials-track {
+  display: flex; gap: 1.5rem; margin-top: 2.5rem;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -ms-overflow-style: none;
+  padding-bottom: 1rem;
+}
+.testimonials-track::-webkit-scrollbar { display: none; }
+.testimonial-card {
+  flex: 0 0 340px; scroll-snap-align: start;
+  background: var(--cream); padding: 2rem;
+  border-radius: 3px; position: relative;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s, transform 0.3s var(--spring), box-shadow 0.3s;
+}
+.testimonial-card:hover { border-bottom-color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(43,29,14,0.1); }
+.testimonial-quote {
+  font-family: var(--serif); font-size: 3.5rem;
+  color: var(--gold); line-height: 0.8; margin-bottom: 0.8rem;
+  font-weight: 300;
+}
+.testimonial-text {
+  font-family: var(--serif); font-size: 1.05rem; font-style: italic;
+  color: var(--bark); line-height: 1.65; font-weight: 300;
+}
+.testimonial-author {
+  margin-top: 1.4rem; display: flex; align-items: center; gap: 0.9rem;
+}
+.author-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--sea), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 1.1rem; color: var(--cream);
+  font-weight: 600;
+}
+.author-name { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; color: var(--bark); }
+.author-from { font-size: 0.72rem; color: var(--warm-gray); }
+.testimonial-nav { display: flex; gap: 0.5rem; margin-top: 2rem; }
+.t-nav-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(43,29,14,0.2); background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bark); transition: all 0.2s;
+}
+.t-nav-btn:hover { background: var(--bark); color: var(--cream); border-color: var(--bark); }
+
+/* ─── NEWSLETTER ────────────────────────────────────────── */
+.newsletter-section {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--bark) 100%);
+  padding: 5rem 3rem; text-align: center; overflow: hidden;
+  position: relative;
+}
+.newsletter-section::before {
+  content: 'DUMAGUETE';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif); font-size: clamp(6rem, 15vw, 14rem);
+  font-weight: 700; color: rgba(255,255,255,0.04);
+  white-space: nowrap; pointer-events: none;
+  letter-spacing: 0.05em;
+}
+.newsletter-inner { position: relative; z-index: 1; }
+.newsletter-title {
+  font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 3rem);
+  color: var(--cream); font-weight: 300; line-height: 1.2;
+}
+.newsletter-title em { font-style: italic; color: var(--gold); }
+.newsletter-sub {
+  color: rgba(253,250,244,0.6); font-size: 0.9rem; margin-top: 0.8rem;
+  font-weight: 300; line-height: 1.6;
+}
+.newsletter-form {
+  display: flex; gap: 0; max-width: 440px; margin: 2.2rem auto 0;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; overflow: hidden;
+}
+.newsletter-input {
+  flex: 1; background: rgba(255,255,255,0.08); border: none; outline: none;
+  padding: 0.9rem 1.2rem; font-family: var(--sans); font-size: 0.85rem;
+  color: var(--cream); placeholder-color: rgba(253,250,244,0.4);
+}
+.newsletter-input::placeholder { color: rgba(253,250,244,0.4); }
+.newsletter-btn {
+  background: var(--gold); border: none; cursor: pointer;
+  padding: 0.9rem 1.6rem; font-family: var(--sans);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--bark);
+  transition: background 0.2s;
+}
+.newsletter-btn:hover { background: #e0a832; }
+
+/* ─── FOOTER ────────────────────────────────────────────── */
+footer {
+  background: var(--bark); color: var(--cream);
+  padding: 4rem 3rem 2rem;
+}
+.footer-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+}
+.footer-brand .logo-main { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; color: var(--gold); }
+.footer-brand .logo-sub { font-family: var(--sans); font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(253,250,244,0.4); margin-top: 3px; }
+.footer-brand p { font-size: 0.82rem; color: rgba(253,250,244,0.5); line-height: 1.65; margin-top: 1rem; font-weight: 300; max-width: 240px; }
+.footer-col-title { font-family: var(--sans); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-links a { font-size: 0.82rem; color: rgba(253,250,244,0.55); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--cream); }
+.footer-bottom {
+  max-width: 1200px; margin: 3rem auto 0;
+  padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 0.72rem; color: rgba(253,250,244,0.35); }
+.footer-socials { display: flex; gap: 0.8rem; }
+.social-btn {
+  width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: rgba(253,250,244,0.5); font-size: 0.75rem;
+  transition: all 0.2s; text-decoration: none;
+}
+.social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--bark); }
+
+/* ─── LIGHTBOX ──────────────────────────────────────────── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 900;
+  background: rgba(13,34,24,0.97); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.35s;
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox-img {
+  max-width: 88vw; max-height: 85vh; object-fit: contain;
+  transform: scale(0.95); transition: transform 0.35s var(--spring);
+  border-radius: 2px;
+}
+.lightbox.open .lightbox-img { transform: scale(1); }
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: var(--cream); font-size: 1.2rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.15); }
+.lightbox-caption {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  font-family: var(--serif); font-size: 0.9rem; color: rgba(253,250,244,0.65);
+  text-align: center; font-style: italic;
+}
+
+/* ─── BACK TO TOP ───────────────────────────────────────── */
+#backTop {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 400;
+  width: 44px; height: 44px; background: var(--rust);
+  border: none; border-radius: 2px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cream); font-size: 1rem;
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s, background 0.2s;
+}
+#backTop.show { opacity: 1; transform: translateY(0); }
+#backTop:hover { background: var(--sienna); }
+
+/* ─── REVEAL ANIMATIONS ─────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(28px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+/* ─── MOBILE NAV ────────────────────────────────────────── */
+.mobile-menu {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bark); z-index: 490;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: var(--serif); font-size: 2.2rem; font-weight: 400;
+  color: var(--cream); text-decoration: none;
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .sites-grid { grid-template-columns: repeat(2, 1fr); }
+  .site-card.wide { grid-column: span 2; }
+  .about-split { grid-template-columns: 1fr; gap: 3rem; }
+  .about-images { height: 380px; }
+  .food-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .section { padding: 4rem 1.5rem; }
+  .hero-content { padding: 0 1.5rem; }
+  .hero-stats { display: none; }
+  .intro-strip-inner { grid-template-columns: 1fr; }
+  .intro-pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .sites-grid { grid-template-columns: 1fr; }
+  .site-card.wide { grid-column: 1; aspect-ratio: 4/3; }
+  .culture-panel.active { grid-template-columns: 1fr; }
+  .gallery-strip { flex-direction: column; height: auto; }
+  .gallery-item { height: 220px; }
+  .gallery-item:hover { flex: unset; }
+  .food-grid { grid-template-columns: repeat(2, 1fr); }
+  .map-split { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+  .about-images { height: 300px; }
+  .intro-strip { padding: 3rem 1.5rem; }
+  .newsletter-section { padding: 4rem 1.5rem; }
+  .newsletter-form { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .food-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="logo-main">Dumaguete</span>
+    <span class="logo-sub">Heritage Guide</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#heritage">Heritage</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <button class="nav-cta">Plan Your Visit</button>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#heritage" class="mob-link">Heritage</a>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#culture" class="mob-link">Culture</a>
+  <a href="#gallery" class="mob-link">Gallery</a>
+  <a href="#food" class="mob-link">Food</a>
+  <a href="#visit" class="mob-link">Visit</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="./dumaguete.jpg" alt="Dumaguete City" class="hero-img" id="heroImg">
+    <!-- Fallback gradient shown when no image -->
+  </div>
+  <div class="hero-grain"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-gradient-bottom"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Negros Oriental, Philippines</div>
+    <h1 class="hero-title">
+      The City of<br><em>Gentle People</em>
+    </h1>
+    <p class="hero-desc">
+      Wander through centuries of Spanish colonial history, vibrant island culture, and the timeless warmth of one of the Philippines' most beloved university cities.
+    </p>
+    <div class="hero-actions">
+      <a href="#heritage" class="btn-primary">Explore Heritage</a>
+      <a href="#gallery" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        View Gallery
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">1565</div>
+      <div class="hero-stat-label">Founded</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">400+</div>
+      <div class="hero-stat-label">Years of History</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">6</div>
+      <div class="hero-stat-label">Universities</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">131k</div>
+      <div class="hero-stat-label">Population</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-strip-inner reveal">
+    <div class="intro-pillar">
+      <div class="intro-pillar-num">01</div>
+      <div class="intro-pillar-title">Colonial Architecture</div>
+      <div class="intro-pillar-desc">Centuries-old Spanish churches, ancestral homes, and heritage buildings line the city's historic boulevard and downtown core.</div>
+    </div>
+    <div class="intro-pillar">
+      <div class="intro-pillar-num">02</div>
+      <div class="intro-pillar-title">Living Culture</div>
+      <div class="intro-pillar-desc">Buglasan Festival, Silliman University, vibrant arts scenes, and one of the country's most beloved literary communities.</div>
+    </div>
+    <div class="intro-pillar">
+      <div class="intro-pillar-num">03</div>
+      <div class="intro-pillar-title">Natural Wonders</div>
+      <div class="intro-pillar-desc">Gateway to whale sharks in Oslob, Apo Island's coral reefs, and the volcanic landscape of Mount Talinis.</div>
+    </div>
+  </div>
+</div>
+
+<!-- HERITAGE SITES -->
+<section class="section" id="heritage">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Heritage Sites</div>
+    <h2 class="section-title reveal">Landmarks That<br><em>Tell Our Story</em></h2>
+    <p class="section-subtitle reveal">From 16th century colonial churches to century-old university campuses, Dumaguete's heritage sites are living testaments to its rich, layered history.</p>
+
+    <div class="sites-grid reveal">
+
+      <!-- Card 1 — Wide -->
+      <div class="site-card wide" data-name="Silliman University" data-lightbox>
+        <img src="./siliman1.jpg" alt="Silliman University" class="site-img">
+        <div class="img-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Silliman University Photo
+        </div>
+        <div class="site-overlay"></div>
+        <div class="site-info">
+          <div class="site-tag">National Historic Landmark</div>
+          <div class="site-name">Silliman University</div>
+          <div class="site-detail">Founded in 1901, Silliman is the first American university in Asia. Its landmark tower and lush campus blend colonial architecture with tropical greenery.</div>
+          <div class="site-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="site-card" data-name="St. Catherine of Alexandria Cathedral" data-lightbox>
+        <img src="./cad1.jpeg" alt="Dumaguete Cathedral" class="site-img">
+        <div class="img-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Cathedral Photo
+        </div>
+        <div class="site-overlay"></div>
+        <div class="site-info">
+          <div class="site-tag">16th Century Church</div>
+          <div class="site-name">St. Catherine Cathedral</div>
+          <div class="site-detail">A beautiful baroque church built in 1754, standing proudly at the center of the city plaza.</div>
+          <div class="site-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="site-card" data-name="Quezon Park" data-lightbox>
+        <img src="./quezon.jpg" alt="Quezon Park" class="site-img">
+        <div class="img-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Quezon Park Photo
+        </div>
+        <div class="site-overlay"></div>
+        <div class="site-info">
+          <div class="site-tag">City Heritage</div>
+          <div class="site-name">Quezon Park</div>
+          <div class="site-detail">The iconic heart of Dumaguete, home to the town plaza gazebo and the beloved scooter monument.</div>
+          <div class="site-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="site-card" data-name="Rizal Boulevard" data-lightbox>
+        <img src="./rizal.jpg" alt="Rizal Boulevard" class="site-img">
+        <div class="img-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Rizal Boulevard Photo
+        </div>
+        <div class="site-overlay"></div>
+        <div class="site-info">
+          <div class="site-tag">Heritage Boulevard</div>
+          <div class="site-name">Rizal Boulevard</div>
+          <div class="site-detail">A beloved waterfront promenade stretching along the Bohol Strait, iconic for its sunset views and seaside cafes.</div>
+          <div class="site-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="site-card" data-name="Anthropology Museum" data-lightbox>
+        <img src="./antro.jpg" alt="Silliman Museum" class="site-img">
+        <div class="img-placeholder">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Museum Photo
+        </div>
+        <div class="site-overlay"></div>
+        <div class="site-info">
+          <div class="site-tag">Museum</div>
+          <div class="site-name">Silliman Anthropology Museum</div>
+          <div class="site-detail">Houses thousands of artifacts from pre-colonial and colonial eras of Visayan history.</div>
+          <div class="site-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+
+      <!-- Card 6 — Wide -->
+      <div class="site-card wide" data-name="Apo Island Marine Reserve" data-lightbox>
+        <img src="./apo.jpg" alt="Apo Island" class="site-img">
+        <div class="img-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Apo Island Photo
+        </div>
+        <div class="site-overlay"></div>
+        <div class="site-info">
+          <div class="site-tag">Marine Sanctuary</div>
+          <div class="site-name">Apo Island</div>
+          <div class="site-detail">One of the Philippines' most celebrated marine reserves, Apo Island is home to thriving coral reefs, sea turtles, and incredible biodiversity.</div>
+          <div class="site-arrow">Explore <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="section-inner">
+    <div class="about-split">
+      <div class="about-images reveal-left">
+        <!-- Main image or placeholder -->
+        <img src="./dumaguete.jpg" alt="Dumaguete City" class="about-img-main" id="aboutMainImg">
+        <div class="about-img-placeholder about-img-main-ph" id="aboutMainPh">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          City of Gentle Peoples
+        </div>
+        <!-- Accent image or placeholder -->
+        <img src="./local.webp" alt="Local Life" class="about-img-accent" id="aboutAccentImg">
+        <div class="about-img-placeholder about-img-accent-ph" id="aboutAccentPh">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Local Life
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-text">Since<br>1565</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="section-eyebrow">About Dumaguete</div>
+        <h2 class="section-title">Where History<br><em>Breathes</em></h2>
+        <p class="about-body">
+          Dumaguete City — affectionately called the "City of Gentle People" — sits on the southeastern coast of Negros Oriental. Founded as a Spanish colonial settlement in 1565, the city evolved into a center of education, culture, and civic life.
+        </p>
+        <p class="about-body" style="margin-top:0.8rem">
+          Home to Silliman University, the first American-founded institution in Asia, Dumaguete has long attracted intellectuals, artists, and travelers seeking an authentic Philippine experience far from the tourist crowds.
+        </p>
+        <div class="about-facts">
+          <div class="about-fact">
+            <div class="about-fact-value">1901</div>
+            <div class="about-fact-label">Silliman Founded</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-value">6+</div>
+            <div class="about-fact-label">Heritage Landmarks</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-value">3</div>
+            <div class="about-fact-label">National Writers Workshops</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-value">10</div>
+            <div class="about-fact-label">Barangay Heritage Zones</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="section culture-section" id="culture">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Living Culture</div>
+    <h2 class="section-title reveal">Traditions, Festivals<br><em>& The Arts</em></h2>
+    <p class="section-subtitle reveal">Dumaguete's cultural life is a fascinating blend of indigenous Visayan heritage, four centuries of Spanish influence, and an American-era intellectual tradition.</p>
+
+    <div class="culture-tabs reveal">
+      <button class="culture-tab active" data-tab="festivals">Festivals</button>
+      <button class="culture-tab" data-tab="arts">Arts & Literature</button>
+      <button class="culture-tab" data-tab="crafts">Crafts & Food</button>
+      <button class="culture-tab" data-tab="nature">Nature & Adventure</button>
+    </div>
+
+    <div class="culture-panels">
+      <!-- Festivals -->
+      <div class="culture-panel active" id="panel-festivals">
+        <div class="culture-panel-img">
+          <img src="./buglasan.jpg" alt="Buglasan Festival" id="festImg">
+          <div class="culture-panel-img-ph" id="festPh">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Buglasan Festival Photo
+          </div>
+        </div>
+        <div>
+          <div class="panel-tag">October Each Year</div>
+          <div class="panel-title">Buglasan Festival</div>
+          <p class="panel-body">The Buglasan Festival is Negros Oriental's grandest cultural celebration — a month-long extravaganza of street dancing, cultural shows, agri-trade fairs, and inter-municipal competitions that fill Dumaguete with color, music, and joy.</p>
+          <div class="panel-highlights">
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Grand Parade with elaborate costumes from all municipalities</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Showdown of cultural performances representing Negros Oriental heritage</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Agricultural fair showcasing produce from across the province</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Night of Lights — fireworks over Rizal Boulevard</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arts -->
+      <div class="culture-panel" id="panel-arts">
+        <div class="culture-panel-img">
+          <img src="./siliman1.jpg" alt="Silliman Writers Workshop" id="artsImg">
+          <div class="culture-panel-img-ph" id="artsPh">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Arts & Literature Photo
+          </div>
+        </div>
+        <div>
+          <div class="panel-tag">Literary Capital</div>
+          <div class="panel-title">Arts & Literature</div>
+          <p class="panel-body">The Silliman National Writers Workshop — Asia's oldest creative writing workshop — has been shaping Philippine literature since 1962. Dumaguete's cafe culture, bookshops, and galleries make it a haven for creatives across the archipelago.</p>
+          <div class="panel-highlights">
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Silliman National Writers Workshop — held annually since 1962</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Luce Auditorium — hosting world-class performances since 1949</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Independent bookshops and literary cafes throughout the city</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crafts -->
+      <div class="culture-panel" id="panel-crafts">
+        <div class="culture-panel-img">
+          <img src="./quezon.jpg" alt="Dumaguete Crafts" id="craftsImg" >
+          <div class="culture-panel-img-ph" id="craftsPh">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Crafts & Food Photo
+          </div>
+        </div>
+        <div>
+          <div class="panel-tag">Craft & Cuisine</div>
+          <div class="panel-title">Crafts & Local Flavors</div>
+          <p class="panel-body">Silvanas, the iconic butter-cashew-cream wafers of Dumaguete, are exported across the globe. The city's markets burst with handwoven baskets, shell jewelry, and carved wood from the mountains of Negros Oriental.</p>
+          <div class="panel-highlights">
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Silvanas — the signature pastry treat of Dumaguete</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Handwoven abaca crafts and shell jewelry from Negros Oriental</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Lee Super Plaza market for local produce and kakanin</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nature -->
+      <div class="culture-panel" id="panel-nature">
+        <div class="culture-panel-img">
+          <img src="#" alt="Apo Island" id="natureImg" >
+          <div class="culture-panel-img-ph" id="naturePh">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Nature & Adventure Photo
+          </div>
+        </div>
+        <div>
+          <div class="panel-tag">Outdoor Adventures</div>
+          <div class="panel-title">Nature & Adventure</div>
+          <p class="panel-body">From swimming with whale sharks in nearby Oslob to diving the pristine reefs of Apo Island, the waters around Dumaguete are world-renowned. Inland, Mount Talinis and the twin lakes of Balinsasayao beckon trekkers.</p>
+          <div class="panel-highlights">
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Apo Island — world-class diving and sea turtle sanctuary</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Balinsasayao Twin Lakes Natural Park — volcanic crater lakes</div></div>
+            <div class="panel-highlight"><div class="ph-dot"></div><div class="ph-text">Casaroro Falls — a dramatic hidden waterfall inland from the city</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Photo Gallery</div>
+    <h2 class="section-title reveal" style="color:var(--cream)">Glimpses of<br><em style="color:var(--gold)">Dumaguete</em></h2>
+    <p class="section-subtitle reveal">Hover over each frame to explore. Click to open.</p>
+  </div>
+  <div class="gallery-strip">
+    <div class="gallery-item" data-caption="Rizal Boulevard at Golden Hour">
+      <img src="./rizal.jpg" alt="Rizal Boulevard" id="gal1" >
+      <div class="gallery-item-ph" id="gal1ph">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Rizal Boulevard
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-caption-title">Rizal Boulevard</div>
+        <div class="gallery-caption-sub">Sunset Promenade</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-caption="St. Catherine Cathedral at dusk">
+      <img src="./cad1.jpeg" alt="Cathedral" id="gal2" >
+      <div class="gallery-item-ph" id="gal2ph">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Cathedral
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-caption-title">Cathedral Facade</div>
+        <div class="gallery-caption-sub">Colonial Architecture</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-caption="Apo Island Marine Life">
+      <img src="./apo.jpg" alt="Apo Island" id="gal3" >
+      <div class="gallery-item-ph" id="gal3ph">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Apo Island
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-caption-title">Apo Island</div>
+        <div class="gallery-caption-sub">Marine Sanctuary</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-caption="Silliman University Bell Tower">
+      <img src="./siliman1.jpg" alt="Silliman Bell Tower" id="gal4" >
+      <div class="gallery-item-ph" id="gal4ph">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Silliman Bell Tower
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-caption-title">Silliman Bell Tower</div>
+        <div class="gallery-caption-sub">Historic Campus</div>
+      </div>
+    </div>
+    <div class="gallery-item" data-caption="Casaroro Falls in the mountains">
+      <img src="./casaroro.jpg" alt="Casaroro Falls" id="gal5" >
+      <div class="gallery-item-ph" id="gal5ph">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Casaroro Falls
+      </div>
+      <div class="gallery-caption">
+        <div class="gallery-caption-title">Casaroro Falls</div>
+        <div class="gallery-caption-sub">Hidden Waterfall</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD & CULTURE -->
+<section class="section food-section" id="food">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Taste Dumaguete</div>
+    <h2 class="section-title reveal">Food, Craft<br><em>& Local Life</em></h2>
+    <p class="section-subtitle reveal">From the iconic silvanas to fresh seafood on the boulevard — Dumaguete's culinary identity is as layered as its history.</p>
+
+    <div class="food-grid">
+      <div class="food-card reveal">
+        <div class="food-img">
+          <img src="./silvanas.jpg" alt="Silvanas" >
+          <div class="food-img-ph">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Silvanas
+          </div>
+        </div>
+        <div class="food-info">
+          <div class="food-cat">Signature Treat</div>
+          <div class="food-name">Silvanas</div>
+          <div class="food-desc">Buttery cashew-meringue wafers filled with cream — the most iconic souvenir from Dumaguete, found nowhere else quite like this.</div>
+        </div>
+      </div>
+      <div class="food-card reveal" style="transition-delay:0.1s">
+        <div class="food-img">
+          <img src="./sans.png" alt="Sans Rival Cake" >
+          <div class="food-img-ph">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Sans Rival
+          </div>
+        </div>
+        <div class="food-info">
+          <div class="food-cat">Local Cake</div>
+          <div class="food-name">Sans Rival</div>
+          <div class="food-desc">A decadent layered cashew meringue cake — the "without rival" dessert that defines Dumaguete's pastry heritage.</div>
+        </div>
+      </div>
+      <div class="food-card reveal" style="transition-delay:0.2s">
+        <div class="food-img">
+          <img src="./buwad.jpg" alt="Buwad" >
+          <div class="food-img-ph">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Buwad Market
+          </div>
+        </div>
+        <div class="food-info">
+          <div class="food-cat">Seafood Market</div>
+          <div class="food-name">Buwad (Dried Fish)</div>
+          <div class="food-desc">The Dumaguete public market's legendary dried fish stalls — a Visayan staple best enjoyed with garlic rice by the boulevard.</div>
+        </div>
+      </div>
+      <div class="food-card reveal" style="transition-delay:0.3s">
+        <div class="food-img">
+          <img src="./starbucks.jpg" alt="Talinis Coffee" >
+          <div class="food-img-ph">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Boulevard Cafe
+          </div>
+        </div>
+        <div class="food-info">
+          <div class="food-cat">Café Culture</div>
+          <div class="food-name">Boulevard Cafes</div>
+          <div class="food-desc">Sipping coffee while watching the Bohol Strait at dusk is a quintessential Dumaguete ritual — alive with conversation and sea breeze.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / MAP -->
+<section class="section map-section" id="visit">
+  <div class="section-inner">
+    <div class="map-split">
+      <div class="reveal-left">
+        <div class="section-eyebrow">Getting Here</div>
+        <h2 class="section-title">Find Your<br><em>Way to Us</em></h2>
+        <p class="section-subtitle">Dumaguete is well-connected by air, sea, and road — making it a natural hub for exploring the heart of the Visayas.</p>
+        <div class="direction-list">
+          <div class="direction-item">
+            <div class="direction-icon" style="background:var(--sky)">✈️</div>
+            <div>
+              <div class="direction-via">By Air</div>
+              <div class="direction-detail">Sibulan Airport (DGT) receives daily flights from Manila via Philippine Airlines and Cebu Pacific. The airport is 6 km from the city center.</div>
+            </div>
+            <div class="direction-time">1h 30m from MNL</div>
+          </div>
+          <div class="direction-item">
+            <div class="direction-icon" style="background:var(--mist)">⛵</div>
+            <div>
+              <div class="direction-via">By Ferry from Cebu</div>
+              <div class="direction-detail">Fast crafts from Cebu City (Pier 1) depart multiple times daily. Arriving at the Dumaguete Port, 5 minutes from downtown.</div>
+            </div>
+            <div class="direction-time">2h from Cebu</div>
+          </div>
+          <div class="direction-item">
+            <div class="direction-icon" style="background:var(--yellow-dim, #fef9c3)">🛺</div>
+            <div>
+              <div class="direction-via">Within the City</div>
+              <div class="direction-detail">Tricycles and multicabs connect all barangays. Habal-habal motorbikes reach highland destinations. The boulevard is easily walkable.</div>
+            </div>
+            <div class="direction-time">₱8–₱50 local fare</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-card reveal-right">
+        <img src="#" alt="Map of Dumaguete" id="mapImg" >
+        <div class="map-card-ph" id="mapPh">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Dumaguete, Negros Oriental
+        </div>
+        <div class="map-pin">
+          <div class="map-pin-dot"></div>
+          <div class="map-pin-ring"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Visitor Stories</div>
+    <h2 class="section-title reveal">What Travelers<br><em>Are Saying</em></h2>
+    <div class="testimonials-track" id="testimonialTrack">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Dumaguete is the kind of city that stays with you long after you leave. The people, the boulevard at sunset, the silvanas — I've been back three times already.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">L</div>
+          <div><div class="author-name">Lena Hartmann</div><div class="author-from">Berlin, Germany</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Silliman University's campus is magical — I spent a whole afternoon just wandering under the acacia trees. The history you feel just standing there is unlike anything in the Philippines.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">M</div>
+          <div><div class="author-name">Marco Reyes</div><div class="author-from">Manila, Philippines</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Apo Island was the finest diving I've done in all of Southeast Asia. Sea turtles everywhere. And the ferry back to Dumaguete at golden hour? Pure magic.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">J</div>
+          <div><div class="author-name">James Okafor</div><div class="author-from">Lagos, Nigeria</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">The literary scene here is extraordinary. I attended the writers' workshop and left with manuscripts, friends, and a deep love for this city that calls itself gentle — and truly is.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">S</div>
+          <div><div class="author-name">Sophie Lim</div><div class="author-from">Singapore</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">We came for a weekend and stayed for two weeks. The food, the warmth of the people, the pace of life — Dumaguete is the best-kept secret in the Philippines.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">T</div>
+          <div><div class="author-name">Tom & Yuki Adachi</div><div class="author-from">Tokyo, Japan</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-nav">
+      <button class="t-nav-btn" id="tPrev">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="t-nav-btn" id="tNext">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <h2 class="newsletter-title">Stay Connected to<br><em>Dumaguete's Story</em></h2>
+    <p class="newsletter-sub">Get heritage updates, festival alerts, and travel tips delivered to your inbox.</p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input class="newsletter-input" type="email" placeholder="Your email address" required>
+      <button class="newsletter-btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-main">Dumaguete</div>
+      <div class="logo-sub">Heritage Guide</div>
+      <p>A curated journey through the history, culture, and natural beauty of the City of Gentle People in Negros Oriental, Philippines.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Heritage</div>
+      <ul class="footer-links">
+        <li><a href="#heritage">Silliman University</a></li>
+        <li><a href="#heritage">St. Catherine Cathedral</a></li>
+        <li><a href="#heritage">Quezon Park</a></li>
+        <li><a href="#heritage">Rizal Boulevard</a></li>
+        <li><a href="#heritage">Apo Island</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Experience</div>
+      <ul class="footer-links">
+        <li><a href="#culture">Buglasan Festival</a></li>
+        <li><a href="#culture">Arts & Literature</a></li>
+        <li><a href="#food">Food & Cafes</a></li>
+        <li><a href="#culture">Nature & Diving</a></li>
+        <li><a href="#gallery">Photo Gallery</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <ul class="footer-links">
+        <li><a href="#visit">Getting Here</a></li>
+        <li><a href="#visit">By Air (DGT)</a></li>
+        <li><a href="#visit">By Ferry from Cebu</a></li>
+        <li><a href="#visit">Getting Around</a></li>
+        <li><a href="#visit">Best Time to Visit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Dumaguete Heritage Guide · Negros Oriental, Philippines · Crafted with love for the City of Gentle People</div>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">ig</a>
+      <a href="#" class="social-btn">yt</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img src="" alt="" class="lightbox-img" id="lightboxImg">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="backTop" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.14; ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+document.querySelectorAll('a,button,.site-card,.food-card,.gallery-item,.testimonial-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '52px'; ring.style.height = '52px'; ring.style.opacity = '0.3'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; ring.style.opacity = '0.5'; });
+});
+
+// ── SCROLL PROGRESS ─────────────────────────────────────────────
+const progressBar = document.getElementById('progress-bar');
+const navbar = document.getElementById('navbar');
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrolled / total * 100) + '%';
+  navbar.classList.toggle('scrolled', scrolled > 60);
+  backTop.classList.toggle('show', scrolled > 400);
+});
+
+// ── BACK TO TOP ──────────────────────────────────────────────────
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── HAMBURGER ────────────────────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  const spans = hamburger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+document.querySelectorAll('.mob-link').forEach(a => {
+  a.addEventListener('click', () => {
+    menuOpen = false; mobileMenu.classList.remove('open');
+    hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  });
+});
+
+// ── REVEAL ON SCROLL ─────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('revealed'), 0);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// ── CULTURE TABS ─────────────────────────────────────────────────
+document.querySelectorAll('.culture-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.culture-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.culture-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ── GALLERY LIGHTBOX ─────────────────────────────────────────────
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+const lbCaption = document.getElementById('lightboxCaption');
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const cap = item.dataset.caption || '';
+    if (img && img.src && img.src !== window.location.href && !img.src.endsWith('#')) {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = cap;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+
+// ── HERO PARALLAX ────────────────────────────────────────────────
+const heroImg = document.getElementById('heroImg');
+window.addEventListener('scroll', () => {
+  if (heroImg) heroImg.style.transform = `scale(1.08) translateY(${window.scrollY * 0.25}px)`;
+});
+
+// ── TESTIMONIAL SCROLL ───────────────────────────────────────────
+const track = document.getElementById('testimonialTrack');
+document.getElementById('tNext').addEventListener('click', () => { track.scrollBy({ left: 360, behavior: 'smooth' }); });
+document.getElementById('tPrev').addEventListener('click', () => { track.scrollBy({ left: -360, behavior: 'smooth' }); });
+
+// ── NEWSLETTER ───────────────────────────────────────────────────
+function handleNewsletter(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Thank You! ✓';
+  btn.style.background = '#4a9e6a';
+  setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; e.target.reset(); }, 3000);
+}
+
+// ── STAGGER REVEAL FOR GRIDS ─────────────────────────────────────
+const gridObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const children = entry.target.querySelectorAll('.site-card, .food-card');
+      children.forEach((child, i) => {
+        child.style.opacity = '0'; child.style.transform = 'translateY(20px)';
+        child.style.transition = `opacity 0.5s ${i * 0.08}s, transform 0.5s ${i * 0.08}s`;
+        setTimeout(() => { child.style.opacity = '1'; child.style.transform = 'translateY(0)'; }, 50 + i * 80);
+      });
+      gridObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.sites-grid, .food-grid').forEach(g => gridObserver.observe(g));
+
+// ── SMOOTH ANCHOR SCROLL ─────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 60, behavior: 'smooth' });
+    }
+  });
+});
+
+// ── ABOUT IMAGE HANDLING ─────────────────────────────────────────
+// Show placeholder by default (src="#" images are hidden via CSS class logic)
+// Users replace src="#" with their actual image paths
+</script>
+</body>
+</html>
